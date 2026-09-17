@@ -1,0 +1,172 @@
+<div class="auth-page">
+
+  <div class="auth-card">
+
+    <div class="auth-header">
+
+      <div class="paw-icon">
+        🐾
+      </div>
+
+      <p class="brand">
+        PAWFINDER
+      </p>
+
+      <h1>Create Your Account</h1>
+
+      <p class="subtitle">
+        Join PawFinder and help make a difference.
+      </p>
+
+    </div>
+
+
+    <form
+      (ngSubmit)="signup()"
+      #signupForm="ngForm"
+    >
+
+      <div class="form-group">
+
+        <label for="name">
+          Full Name
+        </label>
+
+        <input
+          id="name"
+          type="text"
+          name="name"
+          [(ngModel)]="user.name"
+          required
+          placeholder="Your full name"
+          #name="ngModel"
+        >
+
+        @if (name.invalid && name.touched) {
+          <small>
+            Name is required.
+          </small>
+        }
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="email">
+          Email Address
+        </label>
+
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="user.email"
+          required
+          email
+          placeholder="you@example.com"
+          #email="ngModel"
+        >
+
+        @if (email.invalid && email.touched) {
+          <small>
+            Enter a valid email.
+          </small>
+        }
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="phone">
+          Phone Number
+        </label>
+
+        <input
+          id="phone"
+          type="tel"
+          name="phone"
+          [(ngModel)]="user.phone"
+          required
+          placeholder="Your phone number"
+          #phone="ngModel"
+        >
+
+        @if (phone.invalid && phone.touched) {
+          <small>
+            Phone number is required.
+          </small>
+        }
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="password">
+          Password
+        </label>
+
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="user.password"
+          required
+          minlength="6"
+          placeholder="At least 6 characters"
+          #password="ngModel"
+        >
+
+        @if (password.invalid && password.touched) {
+          <small>
+            Password must be at least 6 characters.
+          </small>
+        }
+
+      </div>
+
+
+      <button
+        class="submit-button"
+        type="submit"
+        [disabled]="signupForm.invalid || isLoading"
+      >
+
+        @if (isLoading) {
+          Creating account...
+        } @else {
+          Create Account
+        }
+
+      </button>
+
+
+      @if (message) {
+        <p class="success-message">
+          {{ message }}
+        </p>
+      }
+
+
+      @if (errorMessage) {
+        <p class="error-message">
+          {{ errorMessage }}
+        </p>
+      }
+
+    </form>
+
+
+    <div class="auth-footer">
+
+      <span>Already have an account?</span>
+
+      <strong>Login</strong>
+
+    </div>
+
+  </div>
+
+</div>

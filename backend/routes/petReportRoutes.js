@@ -14,7 +14,7 @@ const {
 } = require("../controllers/petReportController");
 
 
-// Create - Login required
+// Create Login required
 router.post(
   "/",
   protect,
@@ -23,15 +23,15 @@ router.post(
 );
 
 
-// Get all - Public
+// Get all Public
 router.get("/", getPetReports);
 
 
-// Get by ID - Public
+// Get by ID Public
 router.get("/:id", getPetReportById);
 
 
-// Update - Login required
+// Update Login required
 router.patch(
   "/:id",
   protect,
@@ -40,7 +40,8 @@ router.patch(
 );
 
 
-// Delete - Login required
+
+// Delete Login required
 router.delete(
   "/:id",
   protect,

@@ -30,11 +30,8 @@ router.patch(
   updateFoundPetReport
 );
 
-router.delete(
-  "/:id",
+router.delete("/:id", 
   protect,
-  upload.single("image"),
-  deleteFoundPetReport
-);
+  deleteFoundPetReport);
 
 module.exports = router;

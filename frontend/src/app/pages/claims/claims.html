@@ -1,0 +1,273 @@
+<div class="claims-page">
+
+  <!-- INTRO -->
+  <section class="claims-intro">
+
+    <div class="intro-text">
+      <p class="eyebrow">PAWFINDER · CLAIMS</p>
+
+      <h1>
+        Help a pet<br>
+        <em>find its way home.</em>
+      </h1>
+
+      <p>
+        Recognized a lost pet? Submit a claim and
+        share your information with the person who
+        reported them.
+      </p>
+    </div>
+
+    <div class="intro-note">
+      <span class="note-icon">♡</span>
+
+      <h2>Know the pet?</h2>
+
+      <p>
+        Select the lost pet below and tell the owner
+        how you may be able to help.
+      </p>
+    </div>
+
+  </section>
+
+
+  <!-- MESSAGES -->
+  @if (errorMessage()) {
+    <div class="message error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (successMessage()) {
+    <div class="message success-message">
+      {{ successMessage() }}
+    </div>
+  }
+
+
+  <!-- CREATE CLAIM -->
+  <section class="claim-form-section">
+
+    <div class="section-heading">
+      <p class="section-kicker">SUBMIT A CLAIM</p>
+
+      <h2>Which pet are you claiming?</h2>
+    </div>
+
+    <form
+      class="claim-form"
+      (ngSubmit)="createClaim()"
+    >
+
+      <div class="form-group">
+
+        <label for="petReport">
+          Lost pet report
+        </label>
+
+        <select
+          id="petReport"
+          [(ngModel)]="claim.petReport"
+          name="petReport"
+          required
+        >
+
+          <option value="">
+            Select a lost pet
+          </option>
+
+          @for (report of petReports(); track report._id) {
+
+            <option [value]="report._id">
+              {{ report.petName }} · {{ report.location }}
+            </option>
+
+          }
+
+        </select>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="claimantName">
+          Your name
+        </label>
+
+        <input
+          id="claimantName"
+          type="text"
+          [(ngModel)]="claim.claimantName"
+          name="claimantName"
+          placeholder="Enter your name"
+          required
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="contactEmail">
+          Contact email
+        </label>
+
+        <input
+          id="contactEmail"
+          type="email"
+          [(ngModel)]="claim.contactEmail"
+          name="contactEmail"
+          placeholder="Enter your email"
+          required
+        >
+
+      </div>
+
+
+      <div class="form-group description-group">
+
+        <label for="description">
+          Description
+        </label>
+
+        <textarea
+          id="description"
+          [(ngModel)]="claim.description"
+          name="description"
+          rows="4"
+          placeholder="Tell the owner how you recognize this pet..."
+          required
+        ></textarea>
+
+      </div>
+
+
+      <button
+        type="submit"
+        class="primary-button"
+        [disabled]="
+          isSubmitting() ||
+          !claim.petReport ||
+          !claim.claimantName ||
+          !claim.contactEmail ||
+          !claim.description
+        "
+      >
+
+        @if (isSubmitting()) {
+          Submitting...
+        } @else {
+          Submit Claim
+        }
+
+      </button>
+
+    </form>
+
+  </section>
+
+
+  <!-- MY CLAIMS -->
+  <section class="claims-section">
+
+    <div class="section-heading">
+
+      <p class="section-kicker">YOUR ACTIVITY</p>
+
+      <h2>My Claims</h2>
+
+    </div>
+
+
+    @if (isLoading()) {
+
+      <div class="state-message">
+        Loading your claims...
+      </div>
+
+    } @else if (claims().length === 0) {
+
+      <div class="state-message">
+
+        <span>♡</span>
+
+        <p>
+          You haven't submitted any claims yet.
+        </p>
+
+      </div>
+
+    } @else {
+
+      <div class="claims-grid">
+
+        @for (claimItem of claims(); track claimItem._id) {
+
+          <article class="claim-card">
+
+            <div class="card-top">
+
+              <span class="claim-status">
+                {{ claimItem.status || 'pending' }}
+              </span>
+
+            </div>
+
+
+            <h3>
+              {{ claimItem.petReport?.petName || 'Pet Report' }}
+            </h3>
+
+
+            <p>
+              <strong>Location:</strong>
+              {{ claimItem.petReport?.location || 'Not available' }}
+            </p>
+
+
+            <p>
+              <strong>Animal:</strong>
+              {{ claimItem.petReport?.animalType || 'Not available' }}
+            </p>
+
+
+            @if (claimItem.claimantName) {
+
+              <p>
+                <strong>Claimant:</strong>
+                {{ claimItem.claimantName }}
+              </p>
+
+            }
+
+
+            @if (claimItem.description) {
+
+              <p class="claim-description">
+                {{ claimItem.description }}
+              </p>
+
+            }
+
+
+            <button
+              type="button"
+              class="delete-button"
+              (click)="deleteClaim(claimItem._id)"
+            >
+              Delete Claim
+            </button>
+
+          </article>
+
+        }
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

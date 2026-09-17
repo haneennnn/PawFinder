@@ -1,0 +1,384 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+
+/*PAGE*/
+
+.home {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px 70px;
+}
+
+
+/*HERO*/
+
+.hero {
+  min-height: 560px;
+
+  display: grid;
+  grid-template-columns: 1fr 0.75fr;
+
+  overflow: hidden;
+
+  border-radius: 34px;
+
+  background: var(--serene-blue);
+
+  box-shadow:
+    0 20px 50px rgba(80, 70, 55, 0.12);
+}
+
+
+.hero-copy {
+  padding: clamp(42px, 7vw, 80px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+
+.eyebrow {
+  margin: 0 0 22px;
+
+  color: var(--white);
+
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+}
+
+
+.hero h1 {
+  margin: 0;
+
+  color: var(--white);
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(3.4rem, 7vw, 6.4rem);
+  font-weight: 500;
+  line-height: 0.95;
+
+  letter-spacing: -0.04em;
+}
+
+
+.hero h1 em {
+  color: var(--gilded-straw);
+}
+
+
+.hero-copy > p:not(.eyebrow) {
+  max-width: 540px;
+
+  margin: 28px 0;
+
+  color: #f5f1e8;
+
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+
+/*HERO BUTTONS*/
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-actions a {
+  border: none;
+  border-radius: 12px;
+  padding: 13px 22px;
+  background: var(--gilded-straw);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.hero-actions a:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 18px rgba(60, 55, 40, 0.18);
+}
+
+.hero-actions a.secondary {
+  background: var(--dried-sage);
+  color: var(--white);
+}
+
+/*HERO ART*/
+
+.hero-art {
+  position: relative;
+
+  min-height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      #9eb2bd,
+      var(--dried-sage)
+    );
+}
+
+
+.hero-art::before,
+.hero-art::after {
+  content: "";
+
+  position: absolute;
+
+  border: 1px solid rgba(255, 254, 250, 0.3);
+
+  border-radius: 50%;
+}
+
+
+.hero-art::before {
+  width: 330px;
+  height: 330px;
+}
+
+
+.hero-art::after {
+  width: 220px;
+  height: 220px;
+}
+
+
+.hero-art span {
+  position: relative;
+  z-index: 1;
+
+  font-size: 8rem;
+  
+  transform: scale(1.2);
+  transform-origin: center;
+
+  filter:
+    grayscale(1)
+    brightness(0)
+    invert(1);
+
+  opacity: 0.85;
+}
+
+
+/*INTRO*/
+
+.intro {
+  padding: 90px 10px 70px;
+
+  text-align: center;
+}
+
+
+.section-kicker {
+  margin: 0 0 20px;
+
+  color: var(--rustic-oak);
+
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+}
+
+
+.intro h2 {
+  margin: 0 0 48px;
+
+  color: #42565d;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+
+/*FEATURES*/
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  border-top: 1px solid #d9d5ca;
+  border-bottom: 1px solid #d9d5ca;
+}
+
+
+.feature-grid article {
+  padding: 34px 24px;
+
+  border-right: 1px solid #d9d5ca;
+}
+
+
+.feature-grid article:last-child {
+  border-right: none;
+}
+
+
+.icon {
+  width: 52px;
+  height: 52px;
+
+  margin: 0 auto 16px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: #e6e2d8;
+
+  color: var(--dried-sage);
+
+  font-size: 1.4rem;
+}
+
+
+.feature-grid h3 {
+  margin: 0 0 8px;
+
+  color: #4d5f62;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.35rem;
+}
+
+
+.feature-grid p {
+  margin: 0;
+
+  color: var(--muted);
+
+  line-height: 1.6;
+}
+
+
+/* =========================
+   QUOTE
+========================= */
+
+.quote {
+  margin-top: 20px;
+
+  padding: 65px 20px;
+
+  text-align: center;
+
+  border-radius: 28px;
+
+  background: var(--gilded-straw);
+}
+
+
+.quote span {
+  display: block;
+
+  height: 25px;
+
+  color: var(--rustic-oak);
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 4rem;
+  font-style: italic;
+  line-height: 1;
+}
+
+
+.quote p {
+  margin: 0;
+
+  color: #4b4a40;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+
+/*TABLET*/
+
+@media (max-width: 800px) {
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    min-height: 230px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .feature-grid article:nth-child(2) {
+    border-right: none;
+  }
+
+  .feature-grid article:nth-child(-n + 2) {
+    border-bottom: 1px solid #d9d5ca;
+  }
+}
+
+
+/*MOBILE */
+
+@media (max-width: 520px) {
+
+  .home {
+    padding: 12px;
+  }
+
+  .hero {
+    border-radius: 24px;
+  }
+
+  .hero-copy {
+    padding: 38px 26px;
+  }
+
+  .hero-art {
+    min-height: 180px;
+  }
+
+  .hero-art span {
+    font-size: 5rem;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-grid article {
+    border-right: none;
+    border-bottom: 1px solid #d9d5ca;
+  }
+
+  .feature-grid article:last-child {
+    border-bottom: none;
+  }
+}

@@ -88,14 +88,9 @@ const login = async (req, res) => {
   }
 };
 
-const getProfile = async (req, res) => {
-  res.status(200).json({
-    user: req.user,
-  });
-};
+
 
 module.exports = {
   signup,
   login,
-  getProfile,
 };

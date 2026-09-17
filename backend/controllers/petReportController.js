@@ -2,13 +2,11 @@ const PetReport = require("../models/PetReport");
 const deleteUploadedFile = require("../utils/deleteUploadedFile");
 const path = require("path");
 
-
-
 const createPetReport = async (req, res) => {
   try {
     const petReport = new PetReport({
       ...req.body,
-      image: req.file ? req.file.path : null,
+      image: req.file ? req.file.path.replace(/\\/g, "/") : null,
       createdBy: req.user._id
     });
 
@@ -22,8 +20,6 @@ const createPetReport = async (req, res) => {
     });
   }
 };
-
-
 
 const getPetReports = async (req, res) => {
   try {
@@ -110,7 +106,6 @@ const getPetReports = async (req, res) => {
   }
 };
 
-
 const getPetReportById = async (req, res) => {
   try {
     const petReport = await PetReport.findById(req.params.id)
@@ -131,8 +126,6 @@ const getPetReportById = async (req, res) => {
   }
 };
 
-
-
 const updatePetReport = async (req, res) => {
   try {
     const petReport = await PetReport.findById(req.params.id);
@@ -143,25 +136,32 @@ const updatePetReport = async (req, res) => {
       });
     }
 
-    // Check if the loggedin user owns this report
-    if (petReport.createdBy.toString() !== req.user._id.toString()) {
+    // Check ownership
+    if (
+      petReport.createdBy.toString() !== req.user._id.toString()
+    ) {
       return res.status(403).json({
         message: "You can only update your own pet reports"
       });
     }
 
+    // Do not allow changing the owner
+    delete req.body.createdBy;
+
     // Replace old image if a new image was uploaded
     if (req.file) {
       if (petReport.image) {
-        const oldFilename = path.basename(petReport.image);
+        const oldFilename = path.basename(
+          petReport.image.replace(/\\/g, "/")
+        );
 
         deleteUploadedFile("petReports", oldFilename);
       }
 
-      petReport.image = req.file.path;
+      petReport.image = req.file.path.replace(/\\/g, "/");
     }
 
-    // Update the other fields
+ 
     Object.assign(petReport, req.body);
 
     const updatedPetReport = await petReport.save();
@@ -175,7 +175,6 @@ const updatePetReport = async (req, res) => {
   }
 };
 
-
 const deletePetReport = async (req, res) => {
   try {
     const petReport = await PetReport.findById(req.params.id);
@@ -186,8 +185,10 @@ const deletePetReport = async (req, res) => {
       });
     }
 
-    // Check if the loggedin user owns this report
-    if (petReport.createdBy.toString() !== req.user._id.toString()) {
+    // Check ownership
+    if (
+      petReport.createdBy.toString() !== req.user._id.toString()
+    ) {
       return res.status(403).json({
         message: "You can only delete your own pet reports"
       });
@@ -195,12 +196,14 @@ const deletePetReport = async (req, res) => {
 
     // Delete uploaded image
     if (petReport.image) {
-      const filename = path.basename(petReport.image);
+      const filename = path.basename(
+        petReport.image.replace(/\\/g, "/")
+      );
 
       deleteUploadedFile("petReports", filename);
     }
 
-    // Delete the report
+    // Delete report
     await PetReport.findByIdAndDelete(req.params.id);
 
     res.status(200).json({
@@ -214,7 +217,6 @@ const deletePetReport = async (req, res) => {
     });
   }
 };
-
 
 module.exports = {
   createPetReport,

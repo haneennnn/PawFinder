@@ -1,14 +1,16 @@
 const FoundPetReport = require("../models/FoundPetReport");
+const deleteUploadedFile = require("../utils/deleteUploadedFile");
 const path = require("path");
-const fs = require("fs");
 
 const createFoundPetReport = async (req, res) => {
   try {
     const foundPetReport = new FoundPetReport({
-  ...req.body,
-  image: req.file ? req.file.path : undefined,
-  createdBy: req.user._id
-});
+      ...req.body,
+      image: req.file
+        ? req.file.path.replace(/\\/g, "/")
+        : undefined,
+      createdBy: req.user._id
+    });
 
     const savedReport = await foundPetReport.save();
 
@@ -20,7 +22,6 @@ const createFoundPetReport = async (req, res) => {
     });
   }
 };
-
 
 const getFoundPetReports = async (req, res) => {
   try {
@@ -107,10 +108,10 @@ const getFoundPetReports = async (req, res) => {
   }
 };
 
-
 const getFoundPetReportById = async (req, res) => {
   try {
-    const report = await FoundPetReport.findById(req.params.id);
+    const report = await FoundPetReport.findById(req.params.id)
+      .populate("createdBy", "name email role");
 
     if (!report) {
       return res.status(404).json({
@@ -127,7 +128,6 @@ const getFoundPetReportById = async (req, res) => {
   }
 };
 
-
 const updateFoundPetReport = async (req, res) => {
   try {
     const report = await FoundPetReport.findById(req.params.id);
@@ -139,7 +139,9 @@ const updateFoundPetReport = async (req, res) => {
     }
 
     // Check ownership
-    if (report.createdBy.toString() !== req.user._id.toString()) {
+    if (
+      report.createdBy.toString() !== req.user._id.toString()
+    ) {
       return res.status(403).json({
         message: "You can only update your own found pet reports"
       });
@@ -149,25 +151,19 @@ const updateFoundPetReport = async (req, res) => {
     delete req.body.createdBy;
 
     // Replace old image if a new image was uploaded
-if (req.file) {
-  if (report.image) {
-    // Convert stored Windows backslashes to the correct path separator
-    const oldImagePath = path.resolve(
-      report.image.replace(/\\/g, path.sep)
-    );
+    if (req.file) {
+      if (report.image) {
+        const oldFilename = path.basename(
+          report.image.replace(/\\/g, "/")
+        );
 
-    console.log("Old image path:", oldImagePath);
-    console.log("Does old image exist?", fs.existsSync(oldImagePath));
+        deleteUploadedFile("foundPetReports", oldFilename);
+      }
 
-    if (fs.existsSync(oldImagePath)) {
-      fs.unlinkSync(oldImagePath);
-      console.log("OLD IMAGE DELETED");
+      report.image = req.file.path.replace(/\\/g, "/");
     }
-  }
 
-  report.image = req.file.path;
-}
-
+    // Update other fields
     Object.assign(report, req.body);
 
     const updatedReport = await report.save();
@@ -181,7 +177,6 @@ if (req.file) {
   }
 };
 
-
 const deleteFoundPetReport = async (req, res) => {
   try {
     const report = await FoundPetReport.findById(req.params.id);
@@ -193,26 +188,24 @@ const deleteFoundPetReport = async (req, res) => {
     }
 
     // Check ownership
-    if (report.createdBy.toString() !== req.user._id.toString()) {
+    if (
+      report.createdBy.toString() !== req.user._id.toString()
+    ) {
       return res.status(403).json({
         message: "You can only delete your own found pet reports"
       });
     }
 
     // Delete uploaded image
-if (report.image) {
-  const imagePath = path.resolve(
-    report.image.replace(/\\/g, path.sep)
-  );
+    if (report.image) {
+      const filename = path.basename(
+        report.image.replace(/\\/g, "/")
+      );
 
-  console.log("Image path:", imagePath);
-  console.log("Does image exist?", fs.existsSync(imagePath));
+      deleteUploadedFile("foundPetReports", filename);
+    }
 
-  if (fs.existsSync(imagePath)) {
-    fs.unlinkSync(imagePath);
-    console.log("IMAGE DELETED");
-  }
-}
+    // Delete report
     await FoundPetReport.findByIdAndDelete(req.params.id);
 
     res.status(200).json({

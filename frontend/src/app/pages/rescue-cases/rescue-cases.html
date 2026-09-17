@@ -1,0 +1,316 @@
+<div class="rescue-page">
+
+  <!-- INTRO -->
+  <section class="rescue-intro">
+
+    <div class="intro-text">
+      <p class="eyebrow">PAWFINDER · RESCUE</p>
+
+      <h1>
+        Every case<br>
+        <em>needs a helping hand.</em>
+      </h1>
+
+      <p>
+        Rescue organizations can report animals that
+        need assistance and keep their rescue status
+        updated as the case progresses.
+      </p>
+    </div>
+
+    <div class="intro-note">
+      <span class="note-icon">♡</span>
+
+      <h2>Rescue together.</h2>
+
+      <p>
+        Record the situation clearly so the right
+        people can respond and help.
+      </p>
+    </div>
+
+  </section>
+
+
+  <!-- MESSAGES -->
+  @if (errorMessage()) {
+    <div class="message error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (successMessage()) {
+    <div class="message success-message">
+      {{ successMessage() }}
+    </div>
+  }
+
+
+  <!-- CREATE RESCUE CASE -->
+@if (isRescueOrganization()) {   
+  <section class="rescue-form-section">
+
+    <div class="section-heading">
+      <p class="section-kicker">REPORT A CASE</p>
+
+      <h2>Create a rescue case</h2>
+
+      <p class="section-description">
+        Add the important details about the animal
+        and where help is needed.
+      </p>
+    </div>
+
+
+    <form
+      class="rescue-form"
+      (ngSubmit)="createRescueCase()"
+    >
+
+      <div class="form-group">
+
+        <label for="animalName">
+          Animal name
+        </label>
+
+        <input
+          id="animalName"
+          type="text"
+          [(ngModel)]="rescueCase.animalName"
+          name="animalName"
+          placeholder="Optional"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="animalType">
+          Animal type
+        </label>
+
+        <input
+          id="animalType"
+          type="text"
+          [(ngModel)]="rescueCase.animalType"
+          name="animalType"
+          placeholder="Dog, cat, etc."
+          required
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="location">
+          Location
+        </label>
+
+        <input
+          id="location"
+          type="text"
+          [(ngModel)]="rescueCase.location"
+          name="location"
+          placeholder="Where was the animal found?"
+          required
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="organizationName">
+          Organization name
+        </label>
+
+        <input
+          id="organizationName"
+          type="text"
+          [(ngModel)]="rescueCase.organizationName"
+          name="organizationName"
+          placeholder="Your rescue organization"
+          required
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="rescueStatus">
+          Rescue status
+        </label>
+
+        <select
+          id="rescueStatus"
+          [(ngModel)]="rescueCase.rescueStatus"
+          name="rescueStatus"
+        >
+
+          <option value="reported">
+            Reported
+          </option>
+
+          <option value="in-progress">
+            In progress
+          </option>
+
+          <option value="rescued">
+            Rescued
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="form-group description-group">
+
+        <label for="description">
+          Description
+        </label>
+
+        <textarea
+          id="description"
+          [(ngModel)]="rescueCase.description"
+          name="description"
+          rows="5"
+          placeholder="Describe the animal's condition and what help is needed..."
+          required
+        ></textarea>
+
+      </div>
+
+
+      <button
+        type="submit"
+        class="primary-button"
+        [disabled]="
+          isSubmitting() ||
+          !rescueCase.animalType ||
+          !rescueCase.location ||
+          !rescueCase.organizationName ||
+          !rescueCase.description
+        "
+      >
+
+        @if (isSubmitting()) {
+          Creating...
+        } @else {
+          Create Rescue Case
+        }
+
+      </button>
+
+    </form>
+
+  </section>
+}
+
+  <!-- RESCUE CASES -->
+  <section class="rescue-cases-section">
+
+    <div class="section-heading">
+
+      <p class="section-kicker">ACTIVE CASES</p>
+
+      <h2>Rescue cases</h2>
+
+    </div>
+
+
+    @if (isLoading()) {
+
+      <div class="state-message">
+        Loading rescue cases...
+      </div>
+
+    } @else if (rescueCases().length === 0) {
+
+      <div class="state-message">
+
+        <span>♡</span>
+
+        <p>
+          No rescue cases have been reported yet.
+        </p>
+
+      </div>
+
+    } @else {
+
+      <div class="rescue-grid">
+
+        @for (caseItem of rescueCases(); track caseItem._id) {
+
+          <article class="rescue-card">
+
+            <div class="card-top">
+
+              <span
+                class="rescue-status"
+                [class.in-progress]="caseItem.rescueStatus === 'in-progress'"
+                [class.rescued]="caseItem.rescueStatus === 'rescued'"
+              >
+                {{ caseItem.rescueStatus || 'reported' }}
+              </span>
+
+            </div>
+
+
+            <h3>
+              {{ caseItem.animalName || 'Unnamed animal' }}
+            </h3>
+
+
+            <div class="case-details">
+
+              <p>
+                <strong>Animal:</strong>
+                {{ caseItem.animalType }}
+              </p>
+
+              <p>
+                <strong>Location:</strong>
+                {{ caseItem.location }}
+              </p>
+
+              <p>
+                <strong>Organization:</strong>
+                {{ caseItem.organizationName }}
+              </p>
+
+            </div>
+
+
+            @if (caseItem.description) {
+
+              <p class="case-description">
+                {{ caseItem.description }}
+              </p>
+
+            }
+
+
+            <button
+              type="button"
+              class="delete-button"
+              (click)="deleteRescueCase(caseItem._id)"
+            >
+              Delete Case
+            </button>
+
+          </article>
+
+        }
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

@@ -1,8 +1,12 @@
 const RescueCase = require("../models/RescueCase");
 
+
 const createRescueCase = async (req, res) => {
   try {
-    const rescueCase = new RescueCase(req.body);
+    const rescueCase = new RescueCase({
+      ...req.body,
+      createdBy: req.user._id
+    });
 
     const savedRescueCase = await rescueCase.save();
 
@@ -15,7 +19,6 @@ const createRescueCase = async (req, res) => {
   }
 };
 
-// Get 
 const getRescueCases = async (req, res) => {
   try {
     const rescueCases = await RescueCase.find();
@@ -29,7 +32,6 @@ const getRescueCases = async (req, res) => {
   }
 };
 
-// GetID
 const getRescueCaseById = async (req, res) => {
   try {
     const rescueCase = await RescueCase.findById(req.params.id);
@@ -49,23 +51,28 @@ const getRescueCaseById = async (req, res) => {
   }
 };
 
-// Update
 const updateRescueCase = async (req, res) => {
   try {
-    const updatedRescueCase = await RescueCase.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      {
-        new: true,
-        runValidators: true
-      }
-    );
+    const rescueCase = await RescueCase.findById(req.params.id);
 
-    if (!updatedRescueCase) {
+    if (!rescueCase) {
       return res.status(404).json({
         message: "Rescue case not found"
       });
     }
+
+    if (
+      rescueCase.createdBy.toString() !==
+      req.user._id.toString()
+    ) {
+      return res.status(403).json({
+        message: "You are not allowed to update this rescue case"
+      });
+    }
+
+    Object.assign(rescueCase, req.body);
+
+    const updatedRescueCase = await rescueCase.save();
 
     res.status(200).json(updatedRescueCase);
   } catch (error) {
@@ -76,22 +83,30 @@ const updateRescueCase = async (req, res) => {
   }
 };
 
-// Delete
 const deleteRescueCase = async (req, res) => {
   try {
-    const deletedRescueCase = await RescueCase.findByIdAndDelete(
-      req.params.id
-    );
+    const rescueCase = await RescueCase.findById(req.params.id);
 
-    if (!deletedRescueCase) {
+    if (!rescueCase) {
       return res.status(404).json({
         message: "Rescue case not found"
       });
     }
 
+    if (
+      rescueCase.createdBy.toString() !==
+      req.user._id.toString()
+    ) {
+      return res.status(403).json({
+        message: "You are not allowed to delete this rescue case"
+      });
+    }
+
+    await rescueCase.deleteOne();
+
     res.status(200).json({
       message: "Rescue case deleted successfully",
-      deletedRescueCase
+      deletedRescueCase: rescueCase
     });
   } catch (error) {
     res.status(400).json({

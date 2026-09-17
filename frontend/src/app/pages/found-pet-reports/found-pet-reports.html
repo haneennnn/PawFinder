@@ -1,0 +1,336 @@
+<div class="reports-page">
+
+  <div class="page-header">
+
+    <p class="eyebrow">PAWFINDER</p>
+
+    <h1>Found Pet Reports</h1>
+
+    <p>
+      Found a pet? Share the details and help them find their family.
+    </p>
+
+  </div>
+
+@if (isLoggedIn()) {
+  <section class="form-section">
+
+    <div class="section-heading">
+
+      <p class="section-kicker">
+        HELP A PET GET HOME
+      </p>
+
+      <h2>Report a Found Pet</h2>
+
+    </div>
+
+
+    <form
+      class="report-form"
+      (ngSubmit)="createReport()"
+      #reportForm="ngForm"
+    >
+
+      <div class="form-grid">
+
+        <div class="form-group">
+
+          <label for="animalName">
+            Animal Name
+          </label>
+
+          <input
+            id="animalName"
+            type="text"
+            name="animalName"
+            [(ngModel)]="report.animalName"
+            placeholder="If known"
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="animalType">
+            Animal Type
+          </label>
+
+          <input
+            id="animalType"
+            type="text"
+            name="animalType"
+            [(ngModel)]="report.animalType"
+            required
+            placeholder="Dog, cat..."
+            #animalType="ngModel"
+          >
+
+          @if (animalType.invalid && animalType.touched) {
+            <small>Animal type is required.</small>
+          }
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="breed">
+            Breed
+          </label>
+
+          <input
+            id="breed"
+            type="text"
+            name="breed"
+            [(ngModel)]="report.breed"
+            placeholder="Breed if known"
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="location">
+            Location Found
+          </label>
+
+          <input
+            id="location"
+            type="text"
+            name="location"
+            [(ngModel)]="report.location"
+            required
+            placeholder="Where did you find the pet?"
+            #location="ngModel"
+          >
+
+          @if (location.invalid && location.touched) {
+            <small>Location is required.</small>
+          }
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="dateFound">
+            Date Found
+          </label>
+
+          <input
+            id="dateFound"
+            type="date"
+            name="dateFound"
+            [(ngModel)]="report.dateFound"
+            required
+            #dateFound="ngModel"
+          >
+
+          @if (dateFound.invalid && dateFound.touched) {
+            <small>Date found is required.</small>
+          }
+
+        </div>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="description">
+          Description
+        </label>
+
+        <textarea
+          id="description"
+          name="description"
+          [(ngModel)]="report.description"
+          required
+          placeholder="Describe the pet, markings, collar, behavior, or anything that may help identify them."
+          #description="ngModel"
+        ></textarea>
+
+        @if (description.invalid && description.touched) {
+          <small>Description is required.</small>
+        }
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="image">
+          Pet Image
+        </label>
+
+        <input
+          class="file-input"
+          id="image"
+          type="file"
+          accept=".jpg,.jpeg,.png,.webp"
+          (change)="onFileSelected($event)"
+        >
+
+        <span class="file-help">
+          JPG, JPEG, PNG or WebP
+        </span>
+
+      </div>
+
+
+      <button
+        class="primary-button"
+        type="submit"
+        [disabled]="reportForm.invalid || isSubmitting()"
+      >
+
+        @if (isSubmitting()) {
+          Creating Report...
+        } @else {
+          Report Found Pet
+        }
+
+      </button>
+
+    </form>
+
+
+    @if (successMessage()) {
+      <p class="success-message">
+        {{ successMessage() }}
+      </p>
+    }
+
+    @if (errorMessage()) {
+      <p class="error-message">
+        {{ errorMessage() }}
+      </p>
+    }
+
+  </section>
+}
+
+  <section class="reports-section">
+
+    <div class="section-heading">
+
+      <p class="section-kicker">
+        RECENT REPORTS
+      </p>
+
+      <h2>Found Pets</h2>
+
+    </div>
+
+
+    @if (isLoading()) {
+
+      <div class="state-message">
+        <p>Loading found pet reports...</p>
+      </div>
+
+    } @else if (reports().length === 0) {
+
+      <div class="state-message">
+        <p>No found pet reports found.</p>
+      </div>
+
+    } @else {
+
+      <div class="reports-grid">
+
+        @for (report of reports(); track report._id) {
+
+          <article class="pet-card">
+
+            @if (report.image) {
+
+              <div class="pet-image">
+
+                <img
+                  [src]="'http://localhost:3000/' + report.image"
+                  [alt]="report.animalName || 'Found pet'"
+                >
+
+              </div>
+
+            } @else {
+
+              <div class="pet-image placeholder">
+                🐾
+              </div>
+
+            }
+
+
+            <div class="pet-card-body">
+
+              <div class="card-top">
+
+                <h3>
+                  {{ report.animalName || 'Unnamed Animal' }}
+                </h3>
+
+                <span class="status-badge found">
+                  {{ report.status }}
+                </span>
+
+              </div>
+
+
+              <p class="pet-type">
+
+                {{ report.animalType }}
+
+                @if (report.breed) {
+                  · {{ report.breed }}
+                }
+
+              </p>
+
+
+              <p class="location">
+
+                <span>⌖</span>
+
+                {{ report.location }}
+
+              </p>
+
+
+              <p class="found-date">
+
+                Found on
+                {{ report.dateFound | date }}
+
+              </p>
+
+
+              <p class="description">
+                {{ report.description }}
+              </p>
+
+
+              <a
+              class="outline-button"
+              [routerLink]="['/found-pet-reports', report._id]"
+              >
+                View Details
+              </a>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

@@ -1,0 +1,77 @@
+<div class="profile-page">
+  <div class="profile-container">
+
+    <div class="profile-header">
+      <div class="avatar">
+        {{ user()?.name?.charAt(0)?.toUpperCase() || 'U' }}
+      </div>
+
+      <div class="header-info">
+        <p class="eyebrow">PAWFINDER ACCOUNT</p>
+        <h1>{{ user()?.name || 'User' }}</h1>
+        <span class="role-badge">
+          {{ user()?.role || 'petOwner' }}
+        </span>
+      </div>
+    </div>
+
+    @if (isLoading()) {
+      <div class="message loading">
+        Loading your profile...
+      </div>
+    }
+
+    @if (errorMessage()) {
+      <div class="message error">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    @if (user() && !isLoading()) {
+      <div class="profile-content">
+
+        <div class="section-title">
+          <h2>Personal information</h2>
+          <p>Your PawFinder account details</p>
+        </div>
+
+        <div class="info-grid">
+
+          <div class="info-item">
+            <span class="info-label">Full name</span>
+            <span class="info-value">{{ user()?.name }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Email address</span>
+            <span class="info-value">{{ user()?.email }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Phone number</span>
+            <span class="info-value">{{ user()?.phone }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Account role</span>
+            <span class="info-value">{{ user()?.role }}</span>
+          </div>
+
+        </div>
+
+        <div class="profile-footer">
+          <div>
+            <h3>Welcome to PawFinder</h3>
+            <p>
+              Manage your account and help reunite lost pets with their families.
+            </p>
+          </div>
+
+          <div class="paw-icon">🐾</div>
+        </div>
+
+      </div>
+    }
+
+  </div>
+</div>

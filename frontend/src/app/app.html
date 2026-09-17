@@ -1,0 +1,48 @@
+<header class="navbar">
+  <a class="brand" routerLink="/">
+    <span class="brand-icon">🐾</span>
+    <span>PawFinder</span>
+  </a>
+
+  <nav class="nav-links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Home
+    </a>
+
+    <a routerLink="/pet-reports" routerLinkActive="active">
+      Lost Pets
+    </a>
+
+    <a routerLink="/found-pet-reports" routerLinkActive="active">
+      Found Pets
+    </a>
+
+    <a routerLink="/claims" routerLinkActive="active">
+      Claims
+    </a>
+
+    <a routerLink="/rescue-cases" routerLinkActive="active">
+      Rescue
+    </a>
+
+    <a routerLink="/profile" routerLinkActive="active">
+      My Profile
+    </a>
+
+    @if (!authService.isLoggedInSignal()) {
+  <a class="login-link" routerLink="/login" routerLinkActive="active">
+    Login
+  </a>
+}
+
+@if (authService.isLoggedInSignal()) {
+  <button class="logout-button" (click)="logout()">
+    Logout
+  </button>
+}
+  </nav>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

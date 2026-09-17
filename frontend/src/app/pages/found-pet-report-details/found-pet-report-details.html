@@ -1,0 +1,175 @@
+<h1>Found Pet Report Details</h1>
+
+@if (isLoading()) {
+
+  <p>Loading report...</p>
+
+} @else if (report()) {
+
+  <form
+    (ngSubmit)="updateReport()"
+    #reportForm="ngForm"
+  >
+
+    <div>
+      <label for="animalName">Animal Name</label>
+
+      <input
+        id="animalName"
+        type="text"
+        name="animalName"
+        [(ngModel)]="report().animalName"
+      >
+    </div>
+
+    <div>
+      <label for="animalType">Animal Type</label>
+
+      <input
+        id="animalType"
+        type="text"
+        name="animalType"
+        [(ngModel)]="report().animalType"
+        required
+        #animalType="ngModel"
+      >
+
+      @if (animalType.invalid && animalType.touched) {
+        <small>Animal type is required.</small>
+      }
+    </div>
+
+    <div>
+      <label for="breed">Breed</label>
+
+      <input
+        id="breed"
+        type="text"
+        name="breed"
+        [(ngModel)]="report().breed"
+      >
+    </div>
+
+    <div>
+      <label for="location">Location</label>
+
+      <input
+        id="location"
+        type="text"
+        name="location"
+        [(ngModel)]="report().location"
+        required
+        #location="ngModel"
+      >
+
+      @if (location.invalid && location.touched) {
+        <small>Location is required.</small>
+      }
+    </div>
+
+    <div>
+      <label for="dateFound">Date Found</label>
+
+      <input
+        id="dateFound"
+        type="date"
+        name="dateFound"
+        [(ngModel)]="report().dateFound"
+        required
+        #dateFound="ngModel"
+      >
+
+      @if (dateFound.invalid && dateFound.touched) {
+        <small>Date found is required.</small>
+      }
+    </div>
+
+    <div>
+      <label for="status">Status</label>
+
+      <select
+        id="status"
+        name="status"
+        [(ngModel)]="report().status"
+        required
+      >
+        <option value="found">Found</option>
+        <option value="reunited">Reunited</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="description">Description</label>
+
+      <textarea
+        id="description"
+        name="description"
+        [(ngModel)]="report().description"
+        required
+        #description="ngModel"
+      ></textarea>
+
+      @if (description.invalid && description.touched) {
+        <small>Description is required.</small>
+      }
+    </div>
+
+    @if (report().image) {
+
+      <div>
+        <p>Current Image:</p>
+
+        <img
+          [src]="'http://localhost:3000/' + report().image"
+          [alt]="report().animalName || 'Found pet'"
+          width="300"
+        >
+      </div>
+
+    }
+
+    <div>
+      <label for="image">Replace Image</label>
+
+      <input
+        id="image"
+        type="file"
+        accept=".jpg,.jpeg,.png,.webp"
+        (change)="onFileSelected($event)"
+      >
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="reportForm.invalid || isSubmitting()"
+    >
+      @if (isSubmitting()) {
+        Updating...
+      } @else {
+        Update Report
+      }
+    </button>
+
+    <button
+      type="button"
+      (click)="deleteReport()"
+      [disabled]="isSubmitting()"
+    >
+      Delete Report
+    </button>
+
+  </form>
+
+} @else {
+
+  <p>Report not found.</p>
+
+}
+
+@if (successMessage()) {
+  <p>{{ successMessage() }}</p>
+}
+
+@if (errorMessage()) {
+  <p>{{ errorMessage() }}</p>
+}
