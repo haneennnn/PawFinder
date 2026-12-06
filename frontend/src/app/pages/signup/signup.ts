@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth';
 
 @Component({
@@ -9,8 +10,8 @@ import { AuthService } from '../../core/services/auth';
   styleUrl: './signup.css'
 })
 export class Signup {
-
   private authService = inject(AuthService);
+  private router = inject(Router);
 
   user = {
     name: '',
@@ -24,36 +25,26 @@ export class Signup {
   isLoading = false;
 
   signup() {
-  console.log('Signup started');
-  console.log('User data:', this.user);
+    this.message = '';
+    this.errorMessage = '';
+    this.isLoading = true;
 
-  this.message = '';
-  this.errorMessage = '';
-  this.isLoading = true;
+    this.authService.signup(this.user).subscribe({
+      next: (response) => {
+        this.message = response.message || 'Account created successfully.';
+        this.isLoading = false;
 
-  this.authService.signup(this.user).subscribe({
-    next: (response) => {
-      console.log('Signup success:', response);
+        this.router.navigate(['/']);
+      },
 
-      this.message = response.message || 'Account created successfully.';
-      this.isLoading = false;
+      error: (error) => {
+        console.log('Signup error:', error);
 
-      this.user = {
-        name: '',
-        email: '',
-        password: '',
-        phone: ''
-      };
-    },
+        this.errorMessage =
+          error.error?.message || 'Something went wrong. Please try again.';
 
-    error: (error) => {
-      console.log('Signup error:', error);
-
-      this.errorMessage =
-        error.error?.message || 'Something went wrong. Please try again.';
-
-      this.isLoading = false;
-    }
-  });
-}
+        this.isLoading = false;
+      }
+    });
+  }
 }
