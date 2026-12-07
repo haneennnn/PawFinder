@@ -16,7 +16,7 @@ const app = express();
 
 
 app.use(cors({
-  origin: "http://localhost:4200"
+  origin: ["http://localhost:4200", "https://paw-finder-ucpp.vercel.app"]
 }));
 app.use(express.json());
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
