@@ -1,1 +1,1 @@
-export const API_URL = 'https://paw-finder-mauve.vercel.appapi/v1';
+export const API_URL = 'https://paw-finder-mauve.vercel.app/api/v1';
