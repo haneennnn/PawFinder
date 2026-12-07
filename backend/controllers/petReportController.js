@@ -1,6 +1,6 @@
 const PetReport = require("../models/PetReport");
 const deleteUploadedFile = require("../utils/deleteUploadedFile");
-const path = require("path");
+
 
 const createPetReport = async (req, res) => {
   try {
@@ -150,18 +150,13 @@ const updatePetReport = async (req, res) => {
     delete req.body.createdBy;
 
     // Replace old image if a new image was uploaded
-    if (req.file) {
-      if (petReport.image) {
-        const oldFilename = path.basename(
-          petReport.image.replace(/\\/g, "/")
-        );
+   if (req.file) {
+  if (petReport.image) {
+    await deleteUploadedFile(petReport.image);
+  }
 
-        deleteUploadedFile("petReports", oldFilename);
-      }
-
-      petReport.image = req.file.path.replace(/\\/g, "/");
-    }
-
+  petReport.image = req.file.path;
+}
  
     Object.assign(petReport, req.body);
 
@@ -199,13 +194,10 @@ const deletePetReport = async (req, res) => {
     }
 
     // Delete uploaded image
-    if (petReport.image) {
-      const filename = path.basename(
-        petReport.image.replace(/\\/g, "/")
-      );
-
-      deleteUploadedFile("petReports", filename);
-    }
+   // Delete uploaded image from Cloudinary
+if (petReport.image) {
+  await deleteUploadedFile(petReport.image);
+}
 
     // Delete report
     await PetReport.findByIdAndDelete(req.params.id);
