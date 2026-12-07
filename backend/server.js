@@ -53,7 +53,7 @@ app.use((err, req, res, next) => {
   console.error("FULL ERROR:", err);
 
   res.status(500).json({
-    message: err.message || "Internal server error"
+   message: err.message || String(err) || "Internal server error"
   });
 });
 
