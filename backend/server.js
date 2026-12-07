@@ -40,13 +40,23 @@ app.use((req, res) => {
   });
 });
 
+// app.use((err, req, res, next) => {
+//   console.error(err);
+
+//   res.status(500).json({
+//     message: "Internal server error"
+//   });
+// });
+
+
 app.use((err, req, res, next) => {
-  console.error(err);
+  console.error("FULL ERROR:", err);
 
   res.status(500).json({
-    message: "Internal server error"
+    message: err.message || "Internal server error"
   });
 });
+
 
 const PORT = process.env.PORT || 3000;
 
