@@ -140,4 +140,30 @@ export class FoundPetReports {
         }
       });
   }
+
+
+openWhatsApp(report: any): void {
+  console.log('Report owner:', report.createdBy);
+  const phone = report.createdBy?.phone;
+
+  if (!phone) {
+    alert('Contact number is not available.');
+    return;
+  }
+
+  let whatsappNumber = phone.replace(/\D/g, '');
+
+  if (whatsappNumber.startsWith('0')) {
+    whatsappNumber = '20' + whatsappNumber.substring(1);
+  }
+
+  const petName = report.animalName || report.animalType;
+
+  const message = `Hello! I am contacting you about the pet you found: ${petName}.`;
+
+  const whatsappUrl =
+    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappUrl, '_blank');
+}
 }

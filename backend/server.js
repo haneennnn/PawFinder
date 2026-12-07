@@ -11,6 +11,7 @@ const rescueCaseRoutes = require("./routes/rescueCaseRoutes");
 const foundPetReportRoutes = require("./routes/foundPetReportRoutes");
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 const app = express();
 
 
@@ -25,6 +26,7 @@ app.use("/api/v1/petReports", petReportRoutes);
 app.use("/api/v1/foundPetReports", foundPetReportRoutes);
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/users", userRoutes);
+app.use("/api/v1/dashboard", dashboardRoutes);
 
 
 app.get("/", (req, res) => {

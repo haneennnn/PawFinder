@@ -16,6 +16,13 @@ import { RescueCases } from './pages/rescue-cases/rescue-cases';
 
 import { authGuard } from './guards/auth-guard';
 
+import { AdminDashboard } from './pages/admin-dashboard/admin-dashboard';
+import { adminGuard } from './guards/admin-guard';
+
+import { AdminUsers } from './pages/admin-users/admin-users';
+
+import { AdminReports } from './pages/admin-reports/admin-reports';
+
 export const routes: Routes = [
   {
     path: '',
@@ -69,8 +76,26 @@ export const routes: Routes = [
     component: RescueCases
   },
 
-  {
-    path: '**',
-    redirectTo: ''
-  }
+ {
+  path: 'admin',
+  component: AdminDashboard,
+  canActivate: [adminGuard]
+},
+
+{
+  path: 'admin/users',
+  component: AdminUsers,
+  canActivate: [adminGuard]
+},
+
+{
+  path: 'admin/reports',
+  component: AdminReports,
+  canActivate: [adminGuard]
+},
+
+{
+  path: '**',
+  redirectTo: ''
+}
 ];

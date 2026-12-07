@@ -300,6 +300,26 @@
 }
 
 
+ .whatsapp-buttonn{
+  background-color: #5fae7c !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 15px;
+  display: inline-block;
+  font-family: inherit;
+  font-size: inherit;
+  transition: background-color 0.2s ease;
+}
+
+.whatsapp-buttonn:hover {
+  background-color: #128C7E !important;
+}
+
+
 /* CARD BODY */
 
 .pet-card-body {
@@ -463,4 +483,6 @@
   .reports-section {
     margin-top: 55px;
   }
+
+
 }

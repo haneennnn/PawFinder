@@ -1,0 +1,124 @@
+
+<div class="dashboard">
+
+  <header class="dashboard-header">
+    <div>
+      <p class="eyebrow">PAWFINDER / ADMINISTRATION</p>
+      <h1>Admin Dashboard</h1>
+      <p class="subtitle">Welcome back! Here's what's happening with PawFinder.</p>
+    </div>
+    <span class="admin-badge">Administrator</span>
+  </header>
+
+  @if (isLoading()) {
+    <div class="loading">Loading dashboard statistics...</div>
+  }
+
+  @if (errorMessage()) {
+    <div class="error-message">{{ errorMessage() }}</div>
+  }
+
+  @if (stats(); as data) {
+    <section class="stats-grid">
+
+      <article class="stat-card">
+        <div class="stat-icon users-icon">♙</div>
+        <p>Total Users</p>
+        <h2>{{ data.totalUsers }}</h2>
+        <span>Registered accounts</span>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon lost-icon">⌕</div>
+        <p>Lost Pet Reports</p>
+        <h2>{{ data.totalLostPetReports }}</h2>
+        <span>Pets reported lost</span>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon found-icon">♡</div>
+        <p>Found Pet Reports</p>
+        <h2>{{ data.totalFoundPetReports }}</h2>
+        <span>Pets reported found</span>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon claims-icon">☷</div>
+        <p>Pending Claims</p>
+        <h2>{{ data.pendingClaims }}</h2>
+        <span>Awaiting review</span>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon rescue-icon">✚</div>
+        <p>Active Rescue Cases</p>
+        <h2>{{ data.activeRescueCases }}</h2>
+        <span>Ongoing rescue cases</span>
+      </article>
+
+    </section>
+  }
+
+  <section class="management-section">
+    <h2>Management</h2>
+    <p>Manage PawFinder's activities and reports.</p>
+
+    <div class="management-grid">
+      <a routerLink="/pet-reports" class="management-card">
+        <span>⌕</span>
+        <div>
+          <h3>Lost Pet Reports</h3>
+          <p>View and manage lost pet reports.</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a routerLink="/found-pet-reports" class="management-card">
+        <span>♡</span>
+        <div>
+          <h3>Found Pet Reports</h3>
+          <p>Review found pet reports.</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a routerLink="/claims" class="management-card">
+        <span>☷</span>
+        <div>
+          <h3>Claims</h3>
+          <p>Review submitted claims.</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a routerLink="/rescue-cases" class="management-card">
+        <span>✚</span>
+        <div>
+          <h3>Rescue Cases</h3>
+          <p>Track ongoing rescue cases.</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a routerLink="/admin/users" class="management-card">
+  <span>♙</span>
+  <div>
+    <h3>User Management</h3>
+    <p>View all registered users.</p>
+  </div>
+  <span class="arrow">→</span>
+</a>
+
+<a routerLink="/admin/reports" class="management-card">
+  <span>🐾</span>
+  <div>
+    <h3>Report Management</h3>
+    <p>Review and manage lost and found pet reports.</p>
+  </div>
+  <span class="arrow">→</span>
+</a>
+    </div>
+  </section>
+
+</div>
+

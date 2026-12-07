@@ -94,7 +94,8 @@ const getFoundPetReports = async (req, res) => {
     }
 
     const reports = await FoundPetReport.find(filter)
-      .sort({ createdAt: -1 });
+  .populate("createdBy", "name email role phone")
+  .sort({ createdAt: -1 });
 
     res.status(200).json({
       count: reports.length,
@@ -111,7 +112,7 @@ const getFoundPetReports = async (req, res) => {
 const getFoundPetReportById = async (req, res) => {
   try {
     const report = await FoundPetReport.findById(req.params.id)
-      .populate("createdBy", "name email role");
+      .populate("createdBy", "name email role phone");
 
     if (!report) {
       return res.status(404).json({
@@ -177,6 +178,7 @@ const updateFoundPetReport = async (req, res) => {
   }
 };
 
+
 const deleteFoundPetReport = async (req, res) => {
   try {
     const report = await FoundPetReport.findById(req.params.id);
@@ -187,12 +189,13 @@ const deleteFoundPetReport = async (req, res) => {
       });
     }
 
-    // Check ownership
+    // Allow the report owner or an admin to delete
     if (
-      report.createdBy.toString() !== req.user._id.toString()
+      report.createdBy.toString() !== req.user._id.toString() &&
+      req.user.role !== "admin"
     ) {
       return res.status(403).json({
-        message: "You can only delete your own found pet reports"
+        message: "You are not authorized to delete this report"
       });
     }
 
@@ -212,6 +215,7 @@ const deleteFoundPetReport = async (req, res) => {
       message: "Found pet report deleted successfully",
       deletedReport: report
     });
+
   } catch (error) {
     res.status(400).json({
       message: "Failed to delete found pet report",
@@ -219,6 +223,7 @@ const deleteFoundPetReport = async (req, res) => {
     });
   }
 };
+
 
 module.exports = {
   createFoundPetReport,

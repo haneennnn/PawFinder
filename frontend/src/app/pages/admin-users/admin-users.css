@@ -1,0 +1,135 @@
+
+.users-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 45px 30px;
+  color: var(--ink);
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.eyebrow {
+  color: var(--dried-sage);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  margin: 10px 0;
+}
+
+.subtitle {
+  color: var(--muted);
+}
+
+.back-link {
+  color: var(--dried-sage);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.users-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid #EAE7DF;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  color: var(--muted);
+}
+
+.users-summary strong {
+  font-size: 26px;
+  color: var(--ink);
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--white);
+  border: 1px solid #EAE7DF;
+  border-radius: 14px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+}
+
+th, td {
+  padding: 17px 20px;
+  text-align: left;
+  border-bottom: 1px solid #EEECE5;
+  font-size: 14px;
+}
+
+th {
+  background: #F1F0E9;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+tbody tr:hover {
+  background: #FAF9F5;
+}
+
+.user-name {
+  font-weight: 600;
+}
+
+.user-id {
+  font-family: monospace;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #E9EFE7;
+  color: var(--dried-sage);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.role-badge.admin-role {
+  background: #E8EEF1;
+  color: #526F83;
+}
+
+.message, .empty-message {
+  padding: 25px;
+  color: var(--muted);
+}
+
+.error-message {
+  padding: 15px;
+  background: #F8E8E5;
+  color: #A33D32;
+  border-radius: 10px;
+}
+
+@media (max-width: 650px) {
+  .users-page {
+    padding: 30px 18px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

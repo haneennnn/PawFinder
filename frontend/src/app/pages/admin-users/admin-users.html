@@ -1,0 +1,81 @@
+
+<div class="users-page">
+
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">PAWFINDER / ADMINISTRATION</p>
+      <h1>User Management</h1>
+      <p class="subtitle">View and monitor registered PawFinder accounts.</p>
+    </div>
+
+    <a routerLink="/admin" class="back-link">← Dashboard</a>
+  </header>
+
+  @if (isLoading()) {
+    <p class="message">Loading users...</p>
+  }
+
+  @if (errorMessage()) {
+    <p class="error-message">{{ errorMessage() }}</p>
+  }
+
+  @if (!isLoading() && !errorMessage()) {
+    <div class="users-summary">
+      <span>Total registered users</span>
+      <strong>{{ users().length }}</strong>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Role</th>
+            <th>Joined</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (user of users(); track user._id) {
+            <tr>
+              <td class="user-id">{{ user._id }}</td>
+
+              <td class="user-name">{{ user.name }}</td>
+
+              <td class="user-email">{{ user.email }}</td>
+
+              <td class="user-phone">{{ user.phone || '—' }}</td>
+
+              <td>
+                <select
+                  class="role-select"
+                  [value]="user.role"
+                  (change)="updateRole(user, $event)"
+                  [disabled]="user.role === 'admin' && user._id === ''"
+                >
+                  <option value="petOwner">Pet Owner</option>
+                  <option value="finder">Finder</option>
+                  <option value="moderator">Moderator</option>
+                  <option value="rescueOrganization">Rescue Organization</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </td>
+
+              <td>
+                {{ user.createdAt ? (user.createdAt | date:'mediumDate') : '—' }}
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="empty-message">No users found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+</div>

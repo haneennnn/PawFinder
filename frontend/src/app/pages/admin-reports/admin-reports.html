@@ -1,0 +1,187 @@
+
+<div class="reports-page">
+
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">PAWFINDER / ADMINISTRATION</p>
+      <h1>Report Management</h1>
+      <p class="subtitle">Review and manage lost and found pet reports.</p>
+    </div>
+
+    <a routerLink="/admin" class="back-link">← Dashboard</a>
+  </header>
+
+  <div class="reports-summary">
+    <div class="summary-card">
+      <span>Lost Reports</span>
+      <strong>{{ petReports().length }}</strong>
+    </div>
+
+    <div class="summary-card">
+      <span>Found Reports</span>
+      <strong>{{ foundPetReports().length }}</strong>
+    </div>
+
+    <div class="summary-card">
+      <span>Total Reports</span>
+      <strong>{{ petReports().length + foundPetReports().length }}</strong>
+    </div>
+  </div>
+
+  <div class="report-tabs">
+    <button
+      type="button"
+      [class.active]="activeTab() === 'lost'"
+      (click)="activeTab.set('lost')"
+    >
+      Lost Pet Reports
+    </button>
+
+    <button
+      type="button"
+      [class.active]="activeTab() === 'found'"
+      (click)="activeTab.set('found')"
+    >
+      Found Pet Reports
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <p class="message">Loading reports...</p>
+  }
+
+  @if (errorMessage()) {
+    <p class="error-message">{{ errorMessage() }}</p>
+  }
+
+  @if (successMessage()) {
+    <p class="success-message">{{ successMessage() }}</p>
+  }
+
+  @if (!isLoading()) {
+
+    @if (activeTab() === 'lost') {
+      <div class="section-heading">
+        <div>
+          <h2>Lost Pet Reports</h2>
+          <p>Reports submitted for missing pets.</p>
+        </div>
+        <span class="report-count">{{ petReports().length }} reports</span>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Report ID</th>
+              <th>Pet Name</th>
+              <th>Animal Type</th>
+              <th>Breed</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Created By</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (report of petReports(); track report._id) {
+              <tr>
+                <td class="report-id">{{ report._id }}</td>
+                <td class="pet-name">{{ report.petName }}</td>
+                <td>{{ report.animalType }}</td>
+                <td>{{ report.breed }}</td>
+                <td>{{ report.location }}</td>
+                <td>
+                  <span class="status-badge">{{ report.status }}</span>
+                </td>
+                <td>{{ getOwnerName(report.createdBy) }}</td>
+                <td>{{ report.createdAt ? (report.createdAt | date:'mediumDate') : '—' }}</td>
+                <td>
+                  <button
+                    type="button"
+                    class="delete-button"
+                    [disabled]="deletingId() === report._id"
+                    (click)="deleteLostReport(report)"
+                  >
+                    {{ deletingId() === report._id ? 'Deleting...' : 'Delete' }}
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="9" class="empty-message">
+                  No lost pet reports found.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    @if (activeTab() === 'found') {
+      <div class="section-heading">
+        <div>
+          <h2>Found Pet Reports</h2>
+          <p>Reports submitted for pets that have been found.</p>
+        </div>
+        <span class="report-count">{{ foundPetReports().length }} reports</span>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Report ID</th>
+              <th>Animal Name</th>
+              <th>Animal Type</th>
+              <th>Breed</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Created By</th>
+              <th>Date Found</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (report of foundPetReports(); track report._id) {
+              <tr>
+                <td class="report-id">{{ report._id }}</td>
+                <td class="pet-name">{{ report.animalName || 'Unknown' }}</td>
+                <td>{{ report.animalType }}</td>
+                <td>{{ report.breed || '—' }}</td>
+                <td>{{ report.location }}</td>
+                <td>
+                  <span class="status-badge">{{ report.status }}</span>
+                </td>
+                <td>{{ getOwnerName(report.createdBy) }}</td>
+                <td>{{ report.dateFound | date:'mediumDate' }}</td>
+                <td>
+                  <button
+                    type="button"
+                    class="delete-button"
+                    [disabled]="deletingId() === report._id"
+                    (click)="deleteFoundReport(report)"
+                  >
+                    {{ deletingId() === report._id ? 'Deleting...' : 'Delete' }}
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="9" class="empty-message">
+                  No found pet reports found.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+  }
+
+</div>

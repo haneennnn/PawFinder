@@ -125,4 +125,29 @@ export class PetReports {
       }
     });
   }
+
+openWhatsApp(report: any): void {
+  console.log('Report owner:', report.createdBy);
+  const phone = report.createdBy?.phone;
+
+  if (!phone) {
+    alert('Contact number is not available.');
+    return;
+  }
+
+  let whatsappNumber = phone.replace(/\D/g, '');
+
+  // Convert Egyptian local numbers to international format
+  if (whatsappNumber.startsWith('0')) {
+    whatsappNumber = '20' + whatsappNumber.substring(1);
+  }
+
+  const message = `Hello! I am contacting you about your lost pet report for ${report.petName}.`;
+
+  const whatsappUrl =
+    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappUrl, '_blank');
+}
+
 }
