@@ -25,6 +25,12 @@
       Rescue
     </a>
 
+    @if (authService.isLoggedInSignal() && authService.getRole() === 'admin') {
+      <a routerLink="/admin" routerLinkActive="active">
+        Dashboard
+      </a>
+}
+
     <a routerLink="/profile" routerLinkActive="active">
       My Profile
     </a>

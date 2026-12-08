@@ -33,7 +33,13 @@ export class Login {
         this.message = response.message || 'Login successful!';
         this.isLoading = false;
 
-        this.router.navigate(['/']);
+        const role = this.authService.getRole();
+
+        if (role === 'admin') {
+          this.router.navigate(['/admin']);
+        } else {
+          this.router.navigate(['/']);
+        }
       },
 
       error: (error) => {
